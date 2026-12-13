@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ヒエウ居酒屋 | シフト管理</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo-mark">居</div>
+        <div class="brand-text">
+          <strong id="brand-name">ヒエウ居酒屋</strong>
+          <small>シフト管理</small>
+        </div>
+        <button class="icon-btn ghost collapse-btn" data-action="toggle-sidebar" title="サイドバーを折りたたむ"></button>
+      </div>
+
+      <label class="search">
+        <span class="search-ic"></span>
+        <input id="search" type="search" placeholder="スタッフを検索" autocomplete="off">
+      </label>
+
+      <nav class="nav" id="nav-main"></nav>
+
+      <div class="nav-bottom">
+        <nav class="nav" id="nav-bottom"></nav>
+        <div class="profile">
+          <div class="avatar">ヒ</div>
+          <div class="profile-text">
+            <strong>グエン・ヒエウ</strong>
+            <small>店長</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn ghost menu-btn" data-action="open-sidebar" aria-label="メニュー"></button>
+        <div class="store-title" id="store-title">ヒエウ居酒屋</div>
+        <div class="today-label" id="today-label"></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-root"></div>
+  <div id="toasts" class="toasts"></div>
+  <div class="scrim" data-action="close-sidebar"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

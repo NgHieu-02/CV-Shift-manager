@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Used only by tools/screenshot.sh (copied to dist/__login.html, never shipped in src):
+     starts a session for a demo account, sets language + theme, then opens a route.
+     ?as=a1&r=schedule&lang=en&theme=dark  (as=none → logged out; defaults: lang=ja, theme=light) -->
+<html><head><meta charset="UTF-8"></head><body>
+<script>
+  const q = new URLSearchParams(location.search);
+  const as = q.get('as') || 'a1';
+  sessionStorage.clear();
+  localStorage.setItem('hieu-izakaya-lang', q.get('lang') || 'ja');
+  localStorage.setItem('hieu-izakaya-theme', q.get('theme') || 'light');
+  if (as === 'none') localStorage.removeItem('hieu-izakaya-session');
+  else localStorage.setItem('hieu-izakaya-session', JSON.stringify({ accountId: as, expires: Date.now() + 3600e3 }));
+  location.replace('./#/' + (q.get('r') || 'home'));
+</script>
+</body></html>
